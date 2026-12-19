@@ -1025,6 +1025,28 @@ export function createPlayerView(ctx) {
       }
       liveBadge.hidden = !isLiveKind;
       if (isLiveKind) void loadLiveChannels();
+
+      // Watch history (identity + display text only; no URLs saved).
+      try {
+        if (kind === 'live') {
+          ctx.historyStore?.record({ contentType: 'live', providerId: channel?.streamId, title: channel?.name });
+        } else if (kind === 'vod') {
+          ctx.historyStore?.record({ contentType: 'vod', providerId: item?.streamId, title: item?.title });
+        } else {
+          ctx.historyStore?.record({
+            contentType: 'series-episode',
+            providerId: item?.episodeId,
+            seriesId: item?.seriesId,
+            episodeId: item?.episodeId,
+            seasonNumber: item?.seasonNumber,
+            episodeNum: item?.episodeNum,
+            title: item?.title,
+            seriesTitle,
+          });
+        }
+      } catch {
+        /* history is optional */
+      }
       unsubscribeSnapshots = controller.subscribe(renderState);
       if (typeof controller.subscribeProgress === 'function') {
         unsubscribeProgress = controller.subscribeProgress(renderProgress);

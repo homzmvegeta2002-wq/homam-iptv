@@ -26,9 +26,24 @@ import { createSeriesDetailView } from '../ui/views/series-detail-view.js';
 import { createPlayerView } from '../ui/views/player-view.js';
 import { createGuideView } from '../ui/views/guide-view.js';
 import { createSettingsView } from '../ui/views/settings-view.js';
+import { createFavoritesView } from '../ui/views/favorites-view.js';
+import { createSearchView } from '../ui/views/search-view.js';
+import { createAppLifecycle } from '../platform/app-lifecycle.js';
 import { createBrowseStateStore } from './browse-state.js';
 
-export function createApp({ rootEl, platform, webosService, xtreamSession, storagePersistent, playbackService = null, livePlayback = null, epgService = null, resumeStore = null }) {
+export function createApp({
+  rootEl,
+  platform,
+  webosService,
+  xtreamSession,
+  storagePersistent,
+  playbackService = null,
+  livePlayback = null,
+  epgService = null,
+  resumeStore = null,
+  favoritesStore = null,
+  historyStore = null,
+}) {
   const playback = playbackService ?? livePlayback;
   let currentView = null;
 
@@ -46,6 +61,8 @@ export function createApp({ rootEl, platform, webosService, xtreamSession, stora
     player: (ctx) => createPlayerView(ctx),
     guide: (ctx) => createGuideView(ctx),
     settings: (ctx) => createSettingsView(ctx),
+    favorites: (ctx) => createFavoritesView(ctx),
+    search: (ctx) => createSearchView(ctx),
     home: (ctx) => createHomeView(ctx),
     platform: (ctx) => createPlatformView(ctx),
     keyboard: (ctx) => createKeyboardTestView(ctx),
@@ -117,6 +134,8 @@ export function createApp({ rootEl, platform, webosService, xtreamSession, stora
         livePlayback: playback,
         epgService,
         resumeStore,
+        favoritesStore,
+        historyStore,
         storagePersistent,
         browseState,
         clearBrowseState: () => browseState.clearAll(),
@@ -160,6 +179,15 @@ export function createApp({ rootEl, platform, webosService, xtreamSession, stora
     },
   });
 
+  // Visibility lifecycle (Phase A, F): no API requests or media teardown on
+  // hide (Live keeps running); on return, restore focus only when the
+  // global manager is active (browse/player own their own focus models).
+  const lifecycle = createAppLifecycle({
+    onVisible() {
+      if (!focusManager.isSuspended?.()) focusManager.refresh();
+    },
+  });
+
   return {
     start() {
       router.reset('boot');
@@ -168,6 +196,7 @@ export function createApp({ rootEl, platform, webosService, xtreamSession, stora
     router,
     focusManager,
     destroy() {
+      lifecycle.destroy();
       currentView?.unmount?.();
       currentView = null;
       focusManager.destroy();

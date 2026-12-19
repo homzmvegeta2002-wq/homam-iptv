@@ -25,6 +25,8 @@ import { createNativeMediaAdapter } from './playback/native-media-adapter.js';
 import { createLivePlaybackService } from './playback/live-playback-service.js';
 import { createEpgService } from './data/epg-service.js';
 import { createResumeStore } from './data/resume-store.js';
+import { createFavoritesStore } from './data/favorites-store.js';
+import { createHistoryStore } from './data/history-store.js';
 import { createResumeTracker } from './playback/resume-tracker.js';
 import { createApp } from './app/app.js';
 
@@ -48,6 +50,14 @@ const xtreamClient = createXtreamClient({
 const xtreamSession = createXtreamSession({ client: xtreamClient, credentialStore });
 const epgService = createEpgService({ client: xtreamClient, session: xtreamSession });
 const resumeStore = createResumeStore(storage);
+const favoritesStore = createFavoritesStore(storage);
+const historyStore = createHistoryStore(storage);
+// Account-bound local data is cleared when the session is invalidated
+// (logout/auth reset), matching the resume-record policy.
+xtreamSession.onSessionInvalidated(() => {
+  favoritesStore.clearAll();
+  historyStore.clearAll();
+});
 
 // Phase 5: one playback engine for the app's lifetime. The native
 // adapter creates the <video> element detached (no src until a channel
@@ -79,6 +89,8 @@ const app = createApp({
   playbackService,
   epgService,
   resumeStore,
+  favoritesStore,
+  historyStore,
   storagePersistent: storage.persistent,
 });
 

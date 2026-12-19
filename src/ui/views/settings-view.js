@@ -56,13 +56,21 @@ export function createSettingsView(ctx) {
     actionButton('settings-platform', 'Platform Diagnostics', 'go-platform'),
     actionButton('settings-keyboard', 'Keyboard Test', 'go-keyboard'),
     actionButton('settings-clear-history', 'Clear Continue Watching', 'clear-history'),
+    actionButton('settings-clear-watch-history', 'Clear Watch History', 'clear-watch-history'),
     actionButton('settings-logout', 'Sign Out', 'logout', { danger: true }),
     actionButton('settings-back', 'Back', 'back'),
+  );
+  const historyList = el('div', 'history-list');
+  const historyBlock = el('div', 'history-block');
+  historyBlock.append(
+    el('p', 'detail-pane__label', 'Recently Watched'),
+    historyList,
   );
   root.append(
     el('h1', 'view__heading view__heading--small', 'Settings & Account'),
     list,
     status,
+    historyBlock,
     actions,
   );
 
@@ -90,6 +98,36 @@ export function createSettingsView(ctx) {
       row('Platform', ctx.platform?.platformVersion ?? 'unknown'),
       row('App', 'HOMAM IPTV 1.0.0'),
     );
+
+    historyList.replaceChildren();
+    let recent = [];
+    try {
+      recent = ctx.historyStore?.list(8) ?? [];
+    } catch {
+      recent = [];
+    }
+    if (recent.length === 0) {
+      historyList.append(el('p', 'view__subheading', 'No viewing history yet.'));
+    } else {
+      for (const entry of recent) {
+        historyList.append(
+          el(
+            'p',
+            'history-row',
+            `${entry.title ?? entry.providerId} · ${entry.contentType === 'series-episode' ? `S${entry.seasonNumber ?? '?'} E${entry.episodeNum ?? '?'}` : entry.contentType === 'live' ? 'Live' : 'Movie'} · ${formatHistoryDate(entry.watchedAt)}`,
+          ),
+        );
+      }
+    }
+  }
+
+  function formatHistoryDate(ms) {
+    if (typeof ms !== 'number' || !Number.isFinite(ms) || ms <= 0) return 'unknown time';
+    try {
+      return new Date(ms).toISOString().slice(0, 16).replace('T', ' ');
+    } catch {
+      return 'unknown time';
+    }
   }
 
   async function refresh() {
@@ -138,6 +176,16 @@ export function createSettingsView(ctx) {
           status.classList.remove('is-error');
         } catch {
           status.textContent = 'Could not clear history.';
+          status.classList.add('is-error');
+        }
+        render();
+      } else if (action === 'clear-watch-history') {
+        try {
+          ctx.historyStore?.clearAll();
+          status.textContent = 'Watch history cleared.';
+          status.classList.remove('is-error');
+        } catch {
+          status.textContent = 'Could not clear watch history.';
           status.classList.add('is-error');
         }
         render();

@@ -70,12 +70,36 @@ export function createContentDetailView(ctx) {
     playBtn.dataset.action = 'play';
   }
 
+  function favoriteEntry() {
+    return isLive
+      ? { contentType: 'live', providerId: item?.streamId, title, categoryId: item?.categoryId }
+      : {
+          contentType: 'vod',
+          providerId: item?.streamId,
+          title,
+          categoryId: item?.categoryId,
+          containerExtension: item?.containerExtension ?? null,
+        };
+  }
+
+  const favoriteBtn = el('button', 'login-btn', 'Add to favorites');
+  favoriteBtn.type = 'button';
+  favoriteBtn.id = 'detail-favorite';
+  favoriteBtn.dataset.focusable = '';
+  favoriteBtn.dataset.action = 'toggle-favorite';
+  try {
+    if (ctx.favoritesStore?.has(favoriteEntry())) favoriteBtn.textContent = 'Remove from favorites';
+  } catch {
+    /* favorites are optional */
+  }
+
   const side = el('div', 'detail-side');
   side.append(
     el('h1', 'view__heading view__heading--small', title),
     list,
     el('p', 'login-status', isLive ? 'Open this channel from Live TV browsing to watch.' : ''),
     ...(playBtn ? [playBtn] : []),
+    favoriteBtn,
     backBtn,
   );
 
@@ -93,7 +117,14 @@ export function createContentDetailView(ctx) {
     },
     onActivate(targetEl) {
       const action = targetEl?.dataset?.action;
-      if (action === 'back') ctx.goBack();
+      if (action === 'toggle-favorite') {
+        try {
+          const result = ctx.favoritesStore?.toggle(favoriteEntry());
+          if (result) favoriteBtn.textContent = result.favorited ? 'Remove from favorites' : 'Add to favorites';
+        } catch {
+          /* favorites are optional */
+        }
+      } else if (action === 'back') ctx.goBack();
       else if (action === 'play' && !isLive) {
         ctx.navigate('player', { kind: 'vod', movie: item, categoryName });
       }

@@ -161,7 +161,20 @@ export function createDashboardView(ctx) {
     return card;
   }
 
-  const favoritesCard = smallCard('dash-favorites', 'favorites', 'heart', 'Favorites', 'Not tracked yet', { enabled: false });
+  let favoriteCount = 0;
+  try {
+    favoriteCount = ctx.favoritesStore?.list().length ?? 0;
+  } catch {
+    favoriteCount = 0;
+  }
+  const favoritesCard = smallCard(
+    'dash-favorites',
+    'favorites',
+    'heart',
+    'Favorites',
+    favoriteCount > 0 ? `${favoriteCount} item${favoriteCount === 1 ? '' : 's'}` : 'Nothing saved yet',
+    { enabled: true },
+  );
   const playlistsCard = smallCard('dash-playlists', 'playlists', 'layers', 'Playlists', '1 Xtream account', { enabled: false });
   const smallRow = el('div', 'dash-small-row');
   smallRow.append(favoritesCard, playlistsCard);
@@ -330,8 +343,15 @@ export function createDashboardView(ctx) {
         ctx.navigate('settings');
         return;
       }
-      if (action === 'search' || action === 'live') {
-        // No global search view exists; Live TV browsing hosts the real search.
+      if (action === 'favorites') {
+        ctx.navigate('favorites');
+        return;
+      }
+      if (action === 'search') {
+        ctx.navigate('search');
+        return;
+      }
+      if (action === 'live') {
         ctx.navigate('live');
         return;
       }

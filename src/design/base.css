@@ -377,6 +377,112 @@ body {
   display: none;
 }
 
+/* ---- Phase A: global search view ---- */
+.search-layout {
+  margin-top: 16px;
+  display: flex;
+  gap: 32px;
+  flex: 1;
+  min-height: 0;
+}
+
+.search-left {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.search-right {
+  width: 780px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.search-right::-webkit-scrollbar {
+  display: none;
+}
+
+.search-right .osk {
+  margin-top: 16px;
+  max-width: none;
+}
+
+.search-right .osk__row {
+  margin-bottom: 8px;
+}
+
+.search-right .osk__key {
+  height: 60px;
+  font-size: 24px;
+}
+
+.search-results {
+  margin-top: 16px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px;
+}
+
+.search-results::-webkit-scrollbar {
+  display: none;
+}
+
+.search-result {
+  text-align: left;
+}
+
+.search-result.is-selected-result {
+  border-color: var(--accent);
+  background: var(--surface-focused);
+}
+
+/* ---- Phase A: favorites & history ---- */
+.favorite-thumb {
+  width: 110px;
+  height: 70px;
+}
+
+.favorites-list,
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 620px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 4px;
+  max-width: 1300px;
+}
+
+.history-list {
+  max-height: 260px;
+}
+
+.favorites-list::-webkit-scrollbar,
+.history-list::-webkit-scrollbar {
+  display: none;
+}
+
+.history-block {
+  margin-top: 24px;
+  max-width: 1300px;
+}
+
+.history-row {
+  font-size: 20px;
+  color: var(--text-secondary);
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
 /* ---- Phase 10B: Continue Watching ---- */
 .continue-watching {
   margin-top: 28px;
