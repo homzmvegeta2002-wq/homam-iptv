@@ -47,6 +47,23 @@ jobs:
       - name: Build .ipk
         run: npm run package
 
+      - name: Verify IPK is production-only
+        run: |
+          set -euo pipefail
+          ipk=$(ls dist/*.ipk | head -n 1)
+          work=$(mktemp -d)
+          tar -xzf "$ipk" -C "$work"
+          tar -xzf "$work/data.tar.gz" -C "$work"
+          app="$work/usr/palm/applications/com.homam.iptv"
+          test -f "$app/appinfo.json"
+          test -f "$app/index.html"
+          test -f "$app/icon.png"
+          test -f "$app/largeIcon.png"
+          if find "$app" \( -name '.git' -o -name 'tests' -o -name '.github' -o -name 'docs' -o -name 'node_modules' -o -name '*.md' -o -name 'package.json' -o -name 'package-lock.json' -o -name '*.ipk' \) | grep -q .; then
+            echo "Development files found inside the IPK:"; find "$app" \( -name '.git' -o -name 'tests' -o -name '.github' -o -name 'docs' -o -name '*.md' -o -name 'package.json' \) ; exit 1
+          fi
+          echo "IPK contents verified: production-only"
+
       - name: Upload .ipk artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
