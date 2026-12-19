@@ -1,0 +1,55 @@
+# IPK build pipeline.
+#
+# What this does: runs the Node unit tests + syntax check, validates the
+# webOS package with ares-package, and uploads the built .ipk as a
+# workflow artifact for download/review.
+#
+# What this does NOT do: install or launch anything on a TV (no device
+# secrets are involved, and none should ever be added here), and it does
+# not claim any streaming/playback compatibility — the .ipk is just the
+# packaged Phase 1 foundation. Playback remains unverified until tested
+# on the physical TV (see docs/VERIFICATION.md).
+name: IPK Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Unit tests
+        run: |
+          npm ci
+          npm test
+          npm run check
+
+      - name: Install webOS CLI (pinned to the locally verified version)
+        run: npm install -g @webos-tools/cli@3.2.6
+
+      - name: Validate package
+        run: ares-package --check .
+
+      - name: Build .ipk
+        run: npm run package
+
+      - name: Upload .ipk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: homam-iptv-ipk
+          path: dist/*.ipk
+          if-no-files-found: error

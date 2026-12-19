@@ -1,0 +1,77 @@
+# =============================================================================
+# HOMAM IPTV — .gitignore
+# Hard rule: no real credentials, tokens, private config, or secrets in Git.
+# Xtream server/username/password values must only ever exist on the TV
+# at runtime — never in this repository (see README.md "Security policy").
+# =============================================================================
+
+# --- Secrets & credentials (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+/secrets/
+secrets.json
+credentials.json
+credentials.local.json
+/*credentials*
+/*secret*
+/local.json
+config/local.json
+config/local.*
+*.local.json
+device-info.local.*
+ares-device.local.json
+xtream.local.json
+*token*.json
+.npmrc
+
+# Certificate / signing material for store releases (added in a later phase)
+/release/
+*.cer
+*.der
+
+# --- Dependencies & build output ---
+node_modules/
+dist/
+out/
+build/
+*.ipk
+*.ipk.*
+*.tar.gz
+*.zip
+
+# --- webOS tooling artifacts ---
+.webos/
+coverage/
+
+# --- Logs \& temp files ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+~$*
+
+# --- OS & editors ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.code-workspace
+.vscode-test/
+
+# --- Local scratch (keep out of the app package too) ---
+/scratch/
+/local/

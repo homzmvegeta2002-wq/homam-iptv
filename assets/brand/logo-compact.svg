@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" role="img" aria-labelledby="homamCompactTitle">
+  <title id="homamCompactTitle">HOMAM IPTV compact</title>
+  <g transform="translate(4 8)">
+    <rect x="0" y="10" width="92" height="76" rx="17" fill="#111116" stroke="#2a2a34" stroke-width="2"/>
+    <path d="M36 33 L62 48 L36 63 Z" fill="#e8302a"/>
+    <path d="M46 0 l5 9 h-6 l-4 -6 z M46 0 l-5 9 h6 l4 -6 z" fill="#d4af5a"/>
+    <rect x="22" y="72" width="48" height="4" rx="2" fill="#d4af5a" opacity="0.85"/>
+  </g>
+  <text x="116" y="66" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="1" fill="#f7f6f4">HOMAM</text>
+  <text x="116" y="96" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="8" fill="#e8302a">IPTV</text>
+</svg>

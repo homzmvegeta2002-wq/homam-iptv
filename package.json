@@ -1,0 +1,17 @@
+{
+  "name": "homam-iptv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HOMAM IPTV for LG webOS TV (2023 / webOS 23) — Phase 2: Xtream login, account info and categories. Vanilla JS, no runtime dependencies.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "check": "node scripts/check.mjs",
+    "serve": "node scripts/serve.mjs",
+    "package": "node scripts/package.mjs",
+    "package:check": "ares-package --check ."
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" role="img" aria-labelledby="homamMonoTitle">
+  <title id="homamMonoTitle">HOMAM IPTV PRO monochrome</title>
+  <g fill="currentColor">
+    <g transform="translate(4 8)">
+      <rect x="0" y="10" width="92" height="76" rx="17" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M36 33 L62 48 L36 63 Z" fill="currentColor"/>
+      <path d="M46 0 l5 9 h-6 l-4 -6 z M46 0 l-5 9 h6 l4 -6 z"/>
+    </g>
+    <text x="116" y="64" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="2">HOMAM</text>
+    <text x="116" y="98" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="10">IPTV</text>
+  </g>
+</svg>

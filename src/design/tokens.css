@@ -1,0 +1,62 @@
+/* Design tokens — HOMAM IPTV PRO brand (Phase 12).
+   Premium cinematic identity: deep black/charcoal surfaces, strong red
+   primary accent, restrained metallic gold, white typography. TV-first:
+   sized for 1920x1080 and a low-power TV GPU; motion is transform/
+   opacity only, no backdrop blur or heavy shadows. Variable names are
+   stable from earlier phases, so every screen restyles coherently. */
+:root {
+  /* Backgrounds & surfaces */
+  --bg: #08080b;
+  --bg-soft: #0f0f14;
+  --surface: #14141a;
+  --surface-2: #1b1b22;
+  --surface-focused: #24242d;
+  --border: #2a2a34;
+  --border-strong: #3a3a46;
+
+  /* Text hierarchy */
+  --text: #f7f6f4;
+  --text-secondary: #c9c9cf;
+  --muted: #a3a3ad;
+
+  /* Brand accents */
+  --accent: #e8302a;
+  --accent-bright: #ff4b3a;
+  --accent-deep: #b8140c;
+  --accent-ink: #ffffff;
+  --gold: #d4af5a;
+  --gold-dim: #8a6a2a;
+
+  /* Status */
+  --ok: #3dd68c;
+  --warn: #e0b64f;
+  --danger: #ff5470;
+
+  /* TV layout */
+  --safe-area: 64px; /* overscan-safe inset */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --focus-ring: 4px;
+
+  /* Spacing scale */
+  --space-1: 6px;
+  --space-2: 12px;
+  --space-3: 18px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+
+  /* Motion (restrained) */
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+
+  /* Typography */
+  --font-body: "LG Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-size-body: 24px;
+  --font-size-title: 56px;
+  --font-size-h2: 40px;
+  --font-size-tile-title: 34px;
+  --font-size-small: 20px;
+}

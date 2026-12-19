@@ -1,0 +1,15 @@
+{
+	"id": "com.homam.iptv",
+	"version": "1.0.0",
+	"vendor": "HOMAM IPTV",
+	"type": "web",
+	"main": "index.html",
+	"title": "HOMAM IPTV",
+	"icon": "icon.png",
+	"largeIcon": "largeIcon.png",
+	"inspectable": true,
+	"disableBackHistoryAPI": true,
+	"requiredACG": [
+		"systemconfig.query"
+	]
+}

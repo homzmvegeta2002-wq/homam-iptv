@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" role="img" aria-labelledby="homamLogoTitle">
+  <title id="homamLogoTitle">HOMAM IPTV PRO</title>
+  <defs>
+    <linearGradient id="hFrame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1c24"/>
+      <stop offset="1" stop-color="#0a0a0e"/>
+    </linearGradient>
+    <linearGradient id="hRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4b3a"/>
+      <stop offset="1" stop-color="#c91d14"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(4 8)">
+    <rect x="0" y="10" width="92" height="76" rx="17" fill="url(#hFrame)" stroke="#2a2a34" stroke-width="2"/>
+    <path d="M36 33 L62 48 L36 63 Z" fill="url(#hRed)"/>
+    <path d="M46 0 l5 9 h-6 l-4 -6 z M46 0 l-5 9 h6 l4 -6 z" fill="#d4af5a"/>
+    <rect x="22" y="72" width="48" height="4" rx="2" fill="#d4af5a" opacity="0.85"/>
+  </g>
+  <text x="116" y="64" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="2" fill="#f7f6f4">HOMAM</text>
+  <text x="116" y="98" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="10" fill="#e8302a">IPTV</text>
+  <g transform="translate(330 76)">
+    <rect x="0" y="0" width="74" height="28" rx="14" fill="none" stroke="#d4af5a" stroke-width="2"/>
+    <text x="37" y="20" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#d4af5a">PRO</text>
+  </g>
+</svg>

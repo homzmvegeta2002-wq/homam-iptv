@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HOMAM IPTV</title>
+  <link rel="stylesheet" href="src/design/base.css">
+</head>
+<body>
+  <div id="app"></div>
+  <noscript><p style="color:#fff;font-family:sans-serif;padding:64px;">HOMAM IPTV requires JavaScript.</p></noscript>
+  <!--
+    Official LG webOSTV.js library (v1.2.13, Apache-2.0 — see
+    src/platform/webOSTVjs-1.2.13/LICENSE-2.0.txt), copied from the TV SDK
+    template shipped with @webos-tools/cli 3.2.6. It defines window.webOS
+    (incl. webOS.service.request). It MUST load before the module below.
+    webOSTV-dev.js is intentionally NOT included in Phase 1: its DRM /
+    launch extras are unused surface we do not need yet.
+  -->
+  <script src="src/platform/webOSTVjs-1.2.13/webOSTV.js" charset="utf-8"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

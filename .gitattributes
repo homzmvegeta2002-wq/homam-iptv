@@ -1,0 +1,12 @@
+# Normalize text files to LF so Windows/macOS/Linux checkouts match,
+# and never let Git mangle binary webOS assets.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ipk binary
+*.woff binary
+*.woff2 binary
