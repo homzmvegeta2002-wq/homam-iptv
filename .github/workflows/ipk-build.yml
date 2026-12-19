@@ -47,20 +47,57 @@ jobs:
       - name: Build .ipk
         run: npm run package
 
+      # The .ipk is an `ar` archive (debian-binary, control.tar.gz,
+      # data.tar.gz) — GNU tar cannot read it on Linux, so extract with ar.
       - name: Verify IPK is production-only
         run: |
           set -euo pipefail
           ipk=$(ls dist/*.ipk | head -n 1)
+          echo "== file =="; file "$ipk"
+          echo "== ar members =="; ar t "$ipk"
           work=$(mktemp -d)
-          tar -xzf "$ipk" -C "$work"
+          (cd "$work" && ar x "$OLDPWD/$ipk")
+          test -f "$work/debian-binary"
+          test -f "$work/control.tar.gz"
+          test -f "$work/data.tar.gz"
           tar -xzf "$work/data.tar.gz" -C "$work"
+
           app="$work/usr/palm/applications/com.homam.iptv"
-          test -f "$app/appinfo.json"
+          test -d "$app" || { echo "application directory missing"; exit 1; }
+          echo "== app root =="; ls -1 "$app"
+
+          echo "== package metadata =="
+          grep -q '"id": *"com.homam.iptv"' "$app/appinfo.json"
+          grep -q '"version": *"1.0.0"' "$app/appinfo.json"
+          grep -q '"main": *"index.html"' "$app/appinfo.json"
+          grep -q '"title": *"HOMAM IPTV"' "$app/appinfo.json"
+          grep -q '"type": *"web"' "$app/appinfo.json"
+
+          echo "== required runtime files =="
           test -f "$app/index.html"
           test -f "$app/icon.png"
           test -f "$app/largeIcon.png"
+          test -d "$app/src"
+          test -d "$app/assets"
+          test -f "$app/src/main.js"
+
+          echo "== runtime completeness vs source tree =="
+          js_ipk=$(find "$app/src" -name '*.js' | wc -l)
+          js_src=$(find src -name '*.js' | wc -l)
+          svg_ipk=$(find "$app/assets" -name '*.svg' | wc -l)
+          svg_src=$(find assets -name '*.svg' | wc -l)
+          echo "JS: $js_ipk in IPK / $js_src in source"
+          echo "SVG: $svg_ipk in IPK / $svg_src in source"
+          test "$js_ipk" -eq "$js_src" || { echo "JS file mismatch"; exit 1; }
+          test "$svg_ipk" -eq "$svg_src" || { echo "SVG asset mismatch"; exit 1; }
+          test "$(find "$app" -name icon.png | wc -l)" -eq 1
+          test "$(find "$app" -name largeIcon.png | wc -l)" -eq 1
+
+          echo "== development-only content =="
           if find "$app" \( -name '.git' -o -name 'tests' -o -name '.github' -o -name 'docs' -o -name 'node_modules' -o -name '*.md' -o -name 'package.json' -o -name 'package-lock.json' -o -name '*.ipk' \) | grep -q .; then
-            echo "Development files found inside the IPK:"; find "$app" \( -name '.git' -o -name 'tests' -o -name '.github' -o -name 'docs' -o -name '*.md' -o -name 'package.json' \) ; exit 1
+            echo "Development files found inside the IPK:"
+            find "$app" \( -name '.git' -o -name 'tests' -o -name '.github' -o -name 'docs' -o -name '*.md' -o -name 'package.json' -o -name '*.ipk' \)
+            exit 1
           fi
           echo "IPK contents verified: production-only"
 
